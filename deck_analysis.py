@@ -6,7 +6,7 @@ from pips import Pip
 from savefile import SaveFile
 #TODO: this class is still not cohesive and needs to be more broken up
 
-def deckLightAnalysis(save: SaveFile, isEclipse: bool = False) -> list:
+def deckLightAnalysis(save: SaveFile, isEclipse: bool = False, printWarnings: bool = False) -> list:
     artifacts = save.artifacts
     deck = save.deck
 
@@ -29,8 +29,8 @@ def deckLightAnalysis(save: SaveFile, isEclipse: bool = False) -> list:
             end = (cardLightDestinations[i].value)
             lightMatrix[start][end]+=1
     
-    
-    warnings(lightMatrix)
+    if printWarnings:
+        warnings(lightMatrix, len(deck))
     
     return lightMatrix
 

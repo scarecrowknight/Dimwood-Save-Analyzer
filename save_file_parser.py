@@ -12,7 +12,7 @@ from parser import Parser
 
 class SaveFileParser(Parser):
 
-    def parseSave(self, *path: Path):
+    def parseSave(self, saveDirectory: Path = None):
         """
         Uses the Path to the user's save to get their save as a string, then passes that string to the parser
 
@@ -22,11 +22,9 @@ class SaveFileParser(Parser):
         Returns:
             save (SaveFile): Object containing the player's current save including their name, deck, and artifacts.
         """
-        if path:    
-            workspaceFolder = path[0]
-        
-        workspaceFolder = Path(__file__).resolve().parent
-        saveDirectory = str(workspaceFolder) + r"\savedata"
+        if saveDirectory is None:
+            workspaceFolder = Path(__file__).resolve().parent
+            saveDirectory = workspaceFolder / "savedata"
 
         playerText = self.saveFileStringExtracter(saveDirectory)
         save = self.parsePlayerText(playerText)
