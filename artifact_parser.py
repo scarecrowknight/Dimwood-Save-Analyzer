@@ -17,12 +17,12 @@ class ArtifactParser(Parser):
         
         
         # this is the pool of artifacts you'll get to choose from at the begining of next run. 
-        # there are more intricacies you can read abt on the wiki but that's the simple version
+        # I'm not doing anything with the next run artifact data yet, but I'm keeping this around for future use.
+
+
         numNextRunArtifacts, playerText = self.splitAtNAsInt(playerText, 2)
-        
-        
-        # not doing anything with this data yet. Maybe at some point I will tho so keeping this around instead ofjust cutting it out.
         nextRunartifacts = [] 
+
         for i in range(numNextRunArtifacts):
         
             dataLength, playerText = self.splitAtNAsInt(playerText, 2)

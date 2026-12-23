@@ -1,10 +1,12 @@
 major:
 - add to the website so any1 can toss in their save ^^
 minor: 
-- test eclipse functionality to LightLevel 
-- replace all card[list] with deck objects.
+- stamp parsing
+	- account for passlock, reverberate, etc in deck_analysis
+- Implement deck.py and replace all "card[list]"s with deck objects.
 - test flourish implementation
 - pip shaker? (very low priority)
 
 done
 - add card inverses
+- test eclipse functionality to LightLevel 

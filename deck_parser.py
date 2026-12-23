@@ -17,21 +17,20 @@ class DeckParser(Parser):
 
     def parseCard(self, cardString) -> Card:
 
-
-
         # first line cuts off ID, art, frame, # pip mods
         # potential to expand functionality here.
         cardString = cardString[12:] 
 
         name, cardString = self.getNext(cardString)
 
-        # 40 is chosen here because each card has 20 pip slots, each with a value 2 characters long.
-        # So unless the max number of pips changes this should rmain reliable.
+        # 40 is chosen here because each card has 20 pip slots, each with a hex-value 2 characters long.
         pips, cardString = self.splitAtN(cardString, 40)
         pips = self.parsePips(pips)
 
+
+        #TODO: stamp parsing
         #stamps, cardString = splitAtN(cardString, 10) 
-        # parsing stamps requires another subfunction because of the way extra data is attatched to stamps in this game
+        # parsing stamps requires another subfunction because of the way extra data is attatched to stamps
 
         card = Card(name, pips)
 

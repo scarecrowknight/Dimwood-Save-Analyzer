@@ -5,6 +5,7 @@ from card import Card
 class Deck(list):
     def __init__(self, cards: list[Card]):
         self.cards = cards
-    def shuffle():
+    def shuffle(self):
+        pass
         print("I'll implement this later")
         

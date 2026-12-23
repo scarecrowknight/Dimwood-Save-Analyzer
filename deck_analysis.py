@@ -4,7 +4,7 @@ from light_warnings import warnings
 from card import Card
 from pips import Pip
 from savefile import SaveFile
-# this class is still not cohesive and needs to be more broken up
+#TODO: this class is still not cohesive and needs to be more broken up
 
 def deckLightAnalysis(save: SaveFile, isEclipse: bool = False) -> list:
     artifacts = save.artifacts
@@ -12,8 +12,6 @@ def deckLightAnalysis(save: SaveFile, isEclipse: bool = False) -> list:
 
     # maybe modify output later or be responsible and put it in an object now. maybe output 3x3 array
 
-    # 2d array of all deck entries
-    entryGraph = []
 
     lightMatrix = [[0,0,0],[0,0,0],[0,0,0]]
     for card in deck:
@@ -23,11 +21,12 @@ def deckLightAnalysis(save: SaveFile, isEclipse: bool = False) -> list:
         #WILL NEED AN OVERHAUL WITH STAMP UPDATE
 
 
-        stanceDance = cardLightAnalysis(card, artifacts)
-        entryGraph.append(stanceDance)
+        cardLightDestinations = cardLightAnalysis(card, artifacts, isEclipse)
+        
+        # recall that Light = 0, Dim = 1, Dark = 2
         for i in range(3):
             start = i
-            end = (stanceDance[i].value)
+            end = (cardLightDestinations[i].value)
             lightMatrix[start][end]+=1
     
     
@@ -37,9 +36,9 @@ def deckLightAnalysis(save: SaveFile, isEclipse: bool = False) -> list:
 
 
 def cardLightAnalysis(card: Card, artifacts: list[str], isEclipse: bool = False) -> list[Light]:
-    #once we have stamp info this will have to turn into a switch case statement T_T
+    #once we have stamp info this will have to turn into a switch case statement
     
-    # I'm not implementing pip shaker, you can't make me
+    #TODO: implement pip shaker
 
     # don't yet have a save to test flourish. Come back to this
     if ("flourish" in artifacts) and (card.phrases[0][0] == Pip.Empty):
@@ -51,15 +50,15 @@ def cardLightAnalysis(card: Card, artifacts: list[str], isEclipse: bool = False)
         dimPhrase = card.phrases[0] + card.phrases[Light.DIM.value+1]
         darkPhrase = card.phrases[0] + card.phrases[Light.DARK.value+1]
 
-    stanceDance = []
-    stanceDance.append(parseLight(lightPhrase, Light.LIGHT, artifacts, isEclipse))
-    stanceDance.append(parseLight(dimPhrase, Light.DIM, artifacts, isEclipse))
-    stanceDance.append(parseLight(darkPhrase, Light.DARK, artifacts, isEclipse))
+    cardLightDestinations = []
+    cardLightDestinations.append(parseLight(lightPhrase, Light.LIGHT, artifacts, isEclipse))
+    cardLightDestinations.append(parseLight(dimPhrase, Light.DIM, artifacts, isEclipse))
+    cardLightDestinations.append(parseLight(darkPhrase, Light.DARK, artifacts, isEclipse))
     
-    return stanceDance
+    return cardLightDestinations
 
 
-def parseLight(fullPhrase: list[Pip], startingLight: Light, artifacts: str, isEclipse: bool) -> Light:
+def parseLight(fullPhrase: list[Pip], startingLight: Light, artifacts: list[str], isEclipse: bool) -> Light:
 
     lightLevel = LightLevel(startingLight, artifacts, isEclipse)
     
@@ -76,6 +75,7 @@ def parseLight(fullPhrase: list[Pip], startingLight: Light, artifacts: str, isEc
             case Pip.Darken:
                 lightLevel.down()
             case Pip.Lock:
+                #TODO: account for passlock stamp
                 lightLevel.lock()
             case _:
                 pass

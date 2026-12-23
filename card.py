@@ -3,7 +3,7 @@ from pips import Pip
 class Card:
     def __init__(self, name: str, pips: list[Pip]):
         self.name = name        
-        self.phrases = list[Pip]()
+        self.phrases = list[list[Pip]]()
         # phrases[0] is always
         self.phrases.append(pips[:5])
         # phrases[1] is bright
