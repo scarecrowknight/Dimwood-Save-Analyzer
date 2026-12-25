@@ -28,6 +28,20 @@ for example '07truffel' or '1cYou venture into the Dimwood'
             - EACH LENGTH
             - 2 int: data
 
+- 2 int: number artifacts eligible for start of run reward
+    EACH ARTIFACT
+    - 2 int: length of artifact data string
+    - 2 string: artifact name
+    
+    extra data can't really be parsed without each artifact's specific decoder
+    this is used for the specific pip combo on scroll / charm artifacts
+    but is usually zero
+    - 2 int: number of extra data
+        - EACH PIECE OF EXTRA DATA IS A TABLE OF INTEGERS
+        - 2 int: length
+            - EACH LENGTH
+            - 2 int: data
+
  - 2 int: number of cards
     EACH CARD
     - 2 int: length of card data string
