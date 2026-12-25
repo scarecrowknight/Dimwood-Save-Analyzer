@@ -37,15 +37,22 @@ class DeckParser(Parser):
 
         return card
 
-    def parsePips(self, pips: str) -> list[Pip]:
+    def parsePips(self, pips: str) -> list[list[Pip]]:
 
-        numPips = int(float(len(pips))*.5)
-        allPhrases = list()
+        # 5 is used here because all phrases have exactly 5 pips. Even phrases that seemingly have less are filled with Pip.empty pips
+        numPips = 5
+        # Similarly, each card always has 4 phrases
+        numPhrases = 4
+        allPhrases = list[list[Pip]]()
 
-        for i in range(numPips):
-            pip = (pips[2*i:2*i+2])
-            pip = Pip(int(pip, 16))
-            allPhrases.append(pip)
+        for i in range(numPhrases):
+            phrase = list[Pip]()
+            for j in range(numPips):
+                
+                pip = (pips[(10*i)+2*j:(10*i)+2*j+2])
+                pip = Pip(int(pip, 16))
+                phrase.append(pip)
+            allPhrases.append(phrase)
 
         return allPhrases
 

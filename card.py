@@ -1,17 +1,9 @@
 from pips import Pip
 
 class Card:
-    def __init__(self, name: str, pips: list[Pip]):
+    def __init__(self, name: str, phrases: list[list[Pip]]):
         self.name = name        
-        self.phrases = list[list[Pip]]()
-        # phrases[0] is always
-        self.phrases.append(pips[:5])
-        # phrases[1] is bright
-        self.phrases.append(pips[5:10])
-        # phrases[2] is dim
-        self.phrases.append(pips[10:15])
-        # phrases[3] is dark
-        self.phrases.append(pips[15:20])
+        self.phrases = phrases
 
         #there are two main ways to go about saving the phrases:
         # 1) top to bottom as you read it in game.
