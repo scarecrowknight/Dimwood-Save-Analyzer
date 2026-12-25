@@ -19,7 +19,7 @@ class Card:
         #   but it leads to bright_phrase = phrases[light.BRIGHT.value + 1] which is a bit odd
         #
         # 2) in line with the light enums so that phrases[light.BRIGHT.value] = bright phrase
-        #   this is probabl less intuitive but it makes for easier coding. 
+        #   this is probably less intuitive but it makes for easier coding. 
 
     def invert(self):
         for phrase in self.phrases:

@@ -45,7 +45,6 @@ class SaveFileParser(Parser):
         The reason order matters is the following. Dimwood savefile's are encoded in hexidecimal 
         and can be decoded using the directions found in 'Run History Parsing Guide (fixed).txt'
         This encoding necessitates sequential parsing (ex: parsing artifacts should occur before parsing cards)
-        
 
         Args:
             playerText (str): the text contained in savefile.txt in string form
@@ -71,8 +70,5 @@ class SaveFileParser(Parser):
         
         save = SaveFile(name, deck, artifacts)
         return save
-
-
-
 
 #fun fact, this is basically just a very complex push down automota ^^ which means that Dimwood save files are CFGs :p

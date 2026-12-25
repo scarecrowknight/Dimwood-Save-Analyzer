@@ -44,18 +44,26 @@ class TestSaveParser(unittest.TestCase):
 
         #deck 1
         deck1Dir = projectDir / "test_suite" / "testSaveData1"
-        self.assertIsInstance(deck1Dir,Path, "yep")
+        self.assertIsInstance(deck1Dir,Path)
         lightMatrix = [[1,1,0],[1,0,1],[0,1,1]]
         saveParser = SaveFileParser()
         save = saveParser.parseSave(deck1Dir)
         self.assertEqual(lightMatrix,deck_analysis.deckLightAnalysis(save, printWarnings=True))
 
-        #deck 2 (also test decks under eclipse conditions)
+        #deck 2 (test deck parsing under eclipse conditions)
         deck2Dir = projectDir / "test_suite" / "testSaveData2"
-        self.assertIsInstance(deck2Dir,Path, "yep")
+        self.assertIsInstance(deck2Dir,Path)
         lightMatrix = [[2,1,1],[1,2,1],[1,1,2]]
         saveParser = SaveFileParser()
         save = saveParser.parseSave(deck2Dir)
+        self.assertEqual(lightMatrix,deck_analysis.deckLightAnalysis(save, isEclipse=True, printWarnings=True))
+
+        #deck 2 (test deck parsing under flourish conditions)
+        deck3Dir = projectDir / "test_suite" / "testSaveData3"
+        self.assertIsInstance(deck3Dir,Path)
+        lightMatrix = [[2,1,1],[1,2,1],[1,1,2]]
+        saveParser = SaveFileParser()
+        save = saveParser.parseSave(deck3Dir)
         self.assertEqual(lightMatrix,deck_analysis.deckLightAnalysis(save, isEclipse=True, printWarnings=True))
 
 

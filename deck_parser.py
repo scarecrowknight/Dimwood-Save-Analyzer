@@ -1,18 +1,20 @@
 from card import Card
 from parser import Parser
 from pips import Pip
+from deck import Deck
 
 class DeckParser(Parser):
 
-    def parseDeck(self, deckString) -> list[Card]:
+    def parseDeck(self, deckString) -> Deck:
         
         numCards, deckString = self.splitAtNAsInt(deckString,2)
-        deck = list()
+        deck = Deck()
 
         for i in range(numCards):
             cardString, deckString = self.getNext(deckString)
             card = self.parseCard(cardString)
             deck.append(card)
+
         return deck
 
     def parseCard(self, cardString) -> Card:
@@ -29,7 +31,6 @@ class DeckParser(Parser):
 
 
         #TODO: stamp parsing
-        #stamps, cardString = splitAtN(cardString, 10) 
         # parsing stamps requires another subfunction because of the way extra data is attatched to stamps
 
         card = Card(name, pips)
